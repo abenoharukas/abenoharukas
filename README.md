@@ -21,6 +21,10 @@
   <a href="https://ghfind.com/u/abenoharukas"><img src="https://ghfind.com/api/badge/abenoharukas?lang=zh" alt="ghfind: Lv.77 炼虚 · 77/100"></a>
 </p>
 
+<p align="center">
+  <a href="https://ghfind.com/u/abenoharukas"><img src="https://ghfind.com/api/card/mini/abenoharukas?variant=bars&lang=zh" alt="ghfind 六维评分：Lv.77 炼虚，前 11%，第 3,441 / 31,354" width="440"></a>
+</p>
+
 ---
 
 <h2 align="center">forecast-log</h2>
