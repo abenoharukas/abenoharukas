@@ -17,6 +17,10 @@
   <img src="https://skillicons.dev/icons?i=docker,git,github,linux,vscode,vim,figma,fastapi,pytorch&perline=9" alt="tooling" />
 </p>
 
+<p align="center">
+  <a href="https://ghfind.com/u/abenoharukas"><img src="https://ghfind.com/api/badge/abenoharukas?lang=zh" alt="ghfind: Lv.77 炼虚 · 77/100"></a>
+</p>
+
 ---
 
 <h2 align="center">forecast-log</h2>
