@@ -2,19 +2,18 @@
 
 <h1>harukas</h1>
 
-<b>graphics · webgl · 3d tooling · forecasting</b> &nbsp;·&nbsp; 
-
+<b>graphics · webgpu · procedural 3d · shaders</b>
 
 </div>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,vue,nodejs,go,python,c,cpp&perline=9" alt="languages" />
+  <img src="https://skillicons.dev/icons?i=go,ts,js,python,c,cpp,react,vue,nodejs&perline=9" alt="languages" />
 </p>
 <p align="center">
   <img src="https://skillicons.dev/icons?i=threejs,blender,unity,p5js,html,css,vite,tailwind,astro&perline=9" alt="graphics and frontend" />
 </p>
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=docker,git,github,linux,vscode,vim,figma,fastapi,pytorch&perline=9" alt="tooling" />
+  <img src="https://skillicons.dev/icons?i=docker,git,github,linux,vscode,vim,figma&perline=7" alt="tooling" />
 </p>
 
 <p align="center">
@@ -27,23 +26,25 @@
 
 ---
 
-<h2 align="center">forecast-log</h2>
+<h2 align="center">street-nsgo</h2>
 
 <p align="center">
-  <b>A point-in-time forecasting system that locks a probability before the outcome is knowable, then scores itself against reality.</b><br/>
-  <a href="https://forecast.lumixraku.org"><b>forecast.lumixraku.org</b></a> &nbsp;·&nbsp; live demo, no signup
+  <b>A pure-Go native 3D Japanese townscape &amp; skyscraper client driving WebGPU / WGSL directly — zero cgo, 60 fps.</b><br/>
+  <a href="https://github.com/abenoharukas/street-nsgo"><b>github.com/abenoharukas/street-nsgo</b></a> &nbsp;·&nbsp; WebGPU browser edition: <a href="https://blenderworks.lumixraku.org"><b>blenderworks.lumixraku.org</b></a>
 </p>
 
-[![forecast-log — cross-asset risk-on signals dashboard](./assets/forecast-ndx.png)](https://forecast.lumixraku.org)
+[![street-nsgo — rainy night Shotengai with wet-asphalt SSR and 80s Cel-Anime shading](./assets/street-nsgo-rain.png)](https://github.com/abenoharukas/street-nsgo)
 
-<p align="center"><sub>Python · SQLite (4 tables) · Cloudflare Workers + D1 · gated LLM agent harness &nbsp;|&nbsp; <a href="https://github.com/abenoharukas/forecast-log">source</a></sub></p>
+| 4-Track Elevated Viaduct &amp; Podium (`80s Cel-Anime`) | Hilltop Suzuran Arch Panorama (`Physical PBR`) |
+| :---: | :---: |
+| [![Railway Viaduct Cel](./assets/street-nsgo-railway.png)](https://github.com/abenoharukas/street-nsgo) | [![Hilltop Dusk PBR](./assets/street-nsgo-dusk-pbr.png)](https://github.com/abenoharukas/street-nsgo) |
 
-**No look-ahead, by construction.** Every factor is standardized on a strictly recursive expanding window using data up to session *t* only. Every tool output, headline and citation passes an `as_of` gate that *raises* on post-cutoff data instead of silently clipping rows.
+<p align="center"><sub>Go (zero cgo) · NSGo / NSGo Game · WebGPU / WGSL · Blender Python · Three.js TSL &nbsp;|&nbsp; <a href="https://github.com/abenoharukas/street-nsgo">native source</a> · <a href="https://github.com/abenoharukas/street-web">web source</a></sub></p>
 
-**Measured, not asserted.** 629 signals since 2002 — **66% precision** against 59% for a random day (**+7.0 pp** lift), **67% out-of-sample** since 2015. Re-settled on the tradable QQQ ETF, the same signal holds at +7.0 pp, with 1.4% flat-call disagreement across 18 years.
+**Go on the client, straight to WebGPU.** Windowing, native HUD controls, `EXT_meshopt_compression` + `KHR_mesh_quantization` glTF decoding, spatial culling, lighting systems, and custom WGSL passes all run in pure Go without `cgo`.
 
-**One signal, three markets.** The US close lands at 04:00 Beijing time — hours before the Shanghai open — so the unmodified US signal is mapped onto the next `000001.SS` session: 59.9% precision vs a 53.1% baseline, **+6.8 pp** over 476 signals.
+**Dual real-time pipelines: Physical PBR &amp; 80s Cel-Anime.** Switch live between Cook-Torrance PBR (hemisphere IBL, CSM shadows, SSAO, ACES Filmic, HDR bloom) and an 80s Gouache + Cel-Anime pipeline (triplanar brushwork, 3-band cel shading, `1/z` ink outlines, Rostrum-stand film halation, and rainy wet-asphalt SSR).
 
-**It grades its own agents.** A framework-free, 8-step tool-using forecasting agent, gated by the same `as_of` check, benchmarked across DeepSeek and Qwen on the *shared intersection* of answered questions and scored with Brier / LogLoss / ECE.
+**16 km frustum at 60 fps.** Multi-tier `StaticMegaBatch` chunking across a 24 km terrain collapses untextured materials into single draw calls, paired with `0.00 ms` cached software Hi-Z occlusion, single-quad Ray-Box 3D window interior parallax, and a `600×288×600` (1 m) 3D voxel grid occluding 1,024 active point lights plus 64-circuit / `64×128` per-room tower lighting.
 
-**Ships as a dashboard.** Local no-build server on 4 flat SQLite tables (107k bars · 127k time-gated headlines · 13.7k signals), with a live factor switchboard that recomputes precision and out-of-sample hit rates in the browser — then deploys to Cloudflare Workers + D1.
+**Engine-level Reversed-Z, zero Z-fighting hacks.** Full `0.25 m → 16,000 m` `Depth32Float` Reversed-Z projection and automatic coplanar conflict resolution (`ResolveStaticCoplanarConflicts`) upstreamed into the engine eliminate road-marking and facade flicker without per-asset patches.
